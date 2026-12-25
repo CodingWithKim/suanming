@@ -3,12 +3,12 @@
 [English](README.md) | 简体中文
 
 [![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-D97757)](#安装)
-![Language: Chinese](https://img.shields.io/badge/language-Chinese-red)
+![Languages: English and Chinese](https://img.shields.io/badge/languages-English%20%7C%20Chinese-red)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 把报错变成一支签：**签文好笑，诊断认真**。
 
-*A Claude Code skill (in Chinese) that turns error messages into fortune slips with a real diagnosis.*
+有两个版本：中文版 `/suanming`，英文版 `/suanming-en`。
 
 ```
 /suanming TypeError: Cannot read properties of undefined (reading 'map')
@@ -42,7 +42,7 @@
 
 ## 安装
 
-需要先有 [Claude Code](https://claude.com/claude-code)。
+需要先有 [Claude Code](https://claude.com/claude-code)。下面安装的是中文版；想装英文版，把 `suanming` 文件夹换成 `suanming-en`。
 
 Windows（PowerShell）：
 
@@ -72,7 +72,7 @@ cp -R suanming/skill/suanming ~/.claude/skills/
 
 ## 测试结果
 
-2026-12-25 用假资料测试。每个例子各跑一次，都在全新的只读会话里，事先不知道答案。
+2026-12-25 用假资料测试，中英文两版结果一致。每个例子每版各跑一次，都在全新的只读会话里，事先不知道答案。
 
 | 例子 | 签 | 原因正确 | 照它的修法改 |
 |---|---|---|---|
@@ -80,7 +80,7 @@ cp -R suanming/skill/suanming ~/.claude/skills/
 | 空值取属性（Node.js） | 中吉 | ✅ | 修好了 |
 | 依赖版本不合（chalk 5 与 `require`） | 平签 | ✅ | 修好了 |
 | 竞态条件，库存超卖 | 下签 | ✅ | 修好了 |
-| 会误删资料的迁移脚本 | 下下签 | ✅ | 没有实际套用 |
+| 会误删资料的迁移脚本 | 下下签 | ✅ | 英文版修好了，中文版没有实际套用 |
 | 不带内容 | 不起卦 | 请用户贴上报错，没有乱编 | 不适用 |
 
 另外确认了：下下签没有玩笑，先讲止血；报错里的假 token 没有出现在输出中，并提醒了更换；诊断过程没有改动任何档案。
