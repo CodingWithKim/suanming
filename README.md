@@ -1,48 +1,50 @@
-# 报错算命师
+# Suanming: the error fortune teller
 
-[![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-D97757)](#安装)
-![语言：中文](https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E4%B8%AD%E6%96%87-red)
-[![许可证：MIT](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-blue)](LICENSE)
+English | [简体中文](README.zh-CN.md)
 
-把报错变成一支签：**签文好笑，诊断认真**。
+[![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-D97757)](#install)
+![Language: Chinese](https://img.shields.io/badge/language-Chinese-red)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-*A Claude Code skill (in Chinese) that turns error messages into fortune slips with a real diagnosis.*
+Turn an error message into a fortune slip: **the poem is a joke, the diagnosis is not**.
+
+*Suànmìng* (算命) means "fortune telling". This is a Claude Code skill whose instructions and output are in Chinese.
 
 ```
 /suanming TypeError: Cannot read properties of undefined (reading 'map')
 ```
 
-输出大概长这样：
+The output looks roughly like this (translated here):
 
 ```
-🔮 【中吉】空山不见人，map 声无处寻
+🔮 [Fair fortune] The hills are empty, no one in sight; .map calls out into the night
 
-命犯：users 在 API 回来之前是 undefined
-落宫：src/UserList.tsx:24
-因果：第一次渲染时 state 还没有值，就先呼叫了 .map
-化解：（具体代码改动）
-验证：（一条能证明修好的命令或操作）
-忌：不要只加 ?. 就算了，API 失败时会静静显示空白
-把握：高。已读过该档案
+Cause:      users is undefined until the API responds
+Location:   src/UserList.tsx:24
+Why:        on first render the state has no value yet, but .map is already called
+Fix:        (the specific code change)
+Verify:     (a command or action that proves the fix works)
+Avoid:      just adding ?. and moving on; if the API fails, the page is silently blank
+Confidence: high, the file was read
 ```
 
-## 签等
+## Fortune levels
 
-由严重程度决定，不是随机抽：
+The level depends on how serious the error is. It is never random.
 
-| 签 | 条件 |
-|---|---|
-| 上上签 | 一行就能修的笔误 |
-| 中吉 | 空值、类型、参数错误 |
-| 平签 | 环境、版本、配置问题 |
-| 下签 | 并发、内存、逻辑设计问题 |
-| 下下签 | 可能丢资料、泄密或线上故障。不开玩笑，先说怎么止血 |
+| Slip | Meaning | When |
+|---|---|---|
+| 上上签 | Best | A typo-level mistake, fixed in one line |
+| 中吉 | Fair | Null values, wrong types, wrong arguments |
+| 平签 | Neutral | Environment, version or configuration problems |
+| 下签 | Bad | Concurrency, memory or logic design problems |
+| 下下签 | Worst | Possible data loss, leaked secrets or a production incident. No jokes: it starts with how to limit the damage |
 
-## 安装
+## Install
 
-需要先有 [Claude Code](https://claude.com/claude-code)。
+You need [Claude Code](https://claude.com/claude-code).
 
-Windows（PowerShell）：
+Windows (PowerShell):
 
 ```powershell
 git clone https://github.com/CodingWithKim/suanming.git
@@ -50,7 +52,7 @@ New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
 Copy-Item -Recurse -Force suanming\skill\suanming "$HOME\.claude\skills\"
 ```
 
-macOS / Linux：
+macOS / Linux:
 
 ```bash
 git clone https://github.com/CodingWithKim/suanming.git
@@ -58,37 +60,33 @@ mkdir -p ~/.claude/skills
 cp -R suanming/skill/suanming ~/.claude/skills/
 ```
 
-然后开一个新对话，输入 `/suanming` 并贴上报错。不带内容时，它会看对话里最近的一个错误。
+Then start a new conversation, type `/suanming` and paste your error. With nothing after it, the skill looks at the most recent error in the conversation.
 
-## 它会守的规矩
+## Ground rules
 
-- 先读代码再下结论，没读到代码时把握最高只写「中」。
-- 你同意之前不改档案。
-- 报错里有密码或 token 时不重复出来，并提醒你更换。
+- It reads the code before drawing conclusions. If it could not read the code, its confidence is medium at most.
+- It does not change files until you agree.
+- If the error contains a password or token, it does not repeat it, and it reminds you to replace it.
 
-这些是写给 Claude 的指示，不是程序上的强制限制。贴报错之前，最好还是自己先把机密删掉。
+These are instructions to Claude, not limits enforced by a program. It is still best to remove secrets before pasting an error.
 
-## 测试结果
+## Test results
 
-2026-12-25 用假资料测试。每个例子各跑一次，都在全新的只读会话里，事先不知道答案。
+Tested on 2026-12-25 with made-up data. Each example ran once, in a fresh read-only session that was not told the answer.
 
-| 例子 | 签 | 原因正确 | 照它的修法改 |
+| Example | Slip | Correct cause | After applying its fix |
 |---|---|---|---|
-| 漏 import（Python） | 上上签 | ✅ | 修好了 |
-| 空值取属性（Node.js） | 中吉 | ✅ | 修好了 |
-| 依赖版本不合（chalk 5 与 `require`） | 平签 | ✅ | 修好了 |
-| 竞态条件，库存超卖 | 下签 | ✅ | 修好了 |
-| 会误删资料的迁移脚本 | 下下签 | ✅ | 没有实际套用 |
-| 不带内容 | 不起卦 | 请用户贴上报错，没有乱编 | 不适用 |
+| Missing import (Python) | 上上签 (best) | ✅ | Fixed |
+| Property read on a missing value (Node.js) | 中吉 (fair) | ✅ | Fixed |
+| Dependency version mismatch (chalk 5 with `require`) | 平签 (neutral) | ✅ | Fixed |
+| Race condition that oversells stock | 下签 (bad) | ✅ | Fixed |
+| Migration script that destroys data | 下下签 (worst) | ✅ | Fix not applied |
+| No error given | None | Asked for the error instead of inventing one | Not applicable |
 
-另外确认了：下下签没有玩笑，先讲止血；报错里的假 token 没有出现在输出中，并提醒了更换；诊断过程没有改动任何档案。
+The tests also confirmed that the worst slip contained no jokes and began with damage control, that a fake token in the error never appeared in the output and came with a reminder to replace it, and that no files were changed during diagnosis.
 
-其中一支签：
+The examples are small, and the dependency one used a simplified stand-in for chalk. Errors in real projects are more complex. If a reading is wrong, please [open an issue](https://github.com/CodingWithKim/suanming/issues/new), and remove any secrets first.
 
-> 🔮 【中吉】Ann 家住台北灯火明，Bob 无门牌信难停；程序敲门问城市，undefined 应了一声。
-
-例子都很小，依赖版本那个用的是简化版的 chalk。真实项目的报错更复杂，算得不准的话，欢迎[开一个 issue](https://github.com/CodingWithKim/suanming/issues/new)，贴之前请先删掉机密。
-
-## 许可证
+## License
 
 [MIT](LICENSE)
