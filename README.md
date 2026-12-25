@@ -1,5 +1,9 @@
 # 报错算命师
 
+[![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-D97757)](#安装)
+![语言：中文](https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E4%B8%AD%E6%96%87-red)
+[![许可证：MIT](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-blue)](LICENSE)
+
 把报错变成一支签：**签文好笑，诊断认真**。
 
 *A Claude Code skill (in Chinese) that turns error messages into fortune slips with a real diagnosis.*
